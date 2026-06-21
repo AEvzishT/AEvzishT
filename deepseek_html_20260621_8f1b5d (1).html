@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mebelium | Современная мебель</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #faf8f6;
+            color: #1e1e1e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            background: #faf8f6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background-color: rgba(250, 248, 246, 0.85);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            color: #2c2c2c;
+        }
+        .logo span {
+            color: #a67c52;
+            font-weight: 300;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 15px;
+            font-weight: 450;
+            letter-spacing: 0.2px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #a67c52;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #2c2c2c;
+            transition: 0.2s;
+        }
+
+        .header-actions button:hover {
+            color: #a67c52;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 48px 0 64px;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1 1 360px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #a67c52;
+            font-weight: 300;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #444;
+            max-width: 440px;
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #1e1e1e;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.25s;
+            border: 1px solid #1e1e1e;
+            margin-right: 12px;
+        }
+
+        .btn-primary:hover {
+            background-color: #a67c52;
+            border-color: #a67c52;
+            transform: scale(1.02);
+        }
+
+        .btn-call {
+            display: inline-block;
+            background-color: #25D366;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.25s;
+            border: 1px solid #25D366;
+        }
+
+        .btn-call:hover {
+            background-color: #128C7E;
+            border-color: #128C7E;
+            transform: scale(1.02);
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            background: #e6dfd8;
+            border-radius: 32px;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23e6dfd8"/><rect x="60" y="70" width="120" height="80" rx="12" fill="%23b7a48b"/><rect x="210" y="40" width="100" height="130" rx="12" fill="%23a67c52"/><circle cx="140" cy="200" r="28" fill="%2399897a"/><circle cx="280" cy="190" r="34" fill="%23b7a48b"/><rect x="40" y="240" width="300" height="12" rx="6" fill="%238c7a68"/></svg>');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+        }
+
+        /* Categories */
+        .section-title {
+            font-size: 34px;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            margin-bottom: 36px;
+            text-align: center;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        .category-card {
+            background: #fff;
+            padding: 28px 12px 20px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+            transition: 0.2s;
+            border: 1px solid #f0edea;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.04);
+            border-color: #d6cdc4;
+        }
+
+        .category-card .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            font-weight: 500;
+            font-size: 18px;
+        }
+
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 72px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 28px;
+            padding: 18px 18px 24px;
+            transition: 0.2s;
+            border: 1px solid #f0edea;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .product-card:hover {
+            transform: scale(1.01);
+            border-color: #d6cdc4;
+            box-shadow: 0 14px 24px rgba(0,0,0,0.04);
+        }
+
+        .product-img {
+            background: #eae5df;
+            border-radius: 20px;
+            height: 200px;
+            margin-bottom: 16px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200"><rect width="300" height="200" fill="%23eae5df"/><rect x="60" y="50" width="80" height="100" rx="8" fill="%23a67c52"/><rect x="160" y="30" width="70" height="120" rx="8" fill="%2399897a"/><circle cx="100" cy="170" r="18" fill="%23b7a48b"/><circle cx="190" cy="165" r="20" fill="%23a67c52"/></svg>');
+            background-size: cover;
+            background-position: center;
+            transition: 0.3s;
+        }
+
+        .product-card h4 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .product-card .price {
+            font-size: 20px;
+            font-weight: 500;
+            color: #1e1e1e;
+            margin: 8px 0 4px;
+        }
+
+        .product-card .price small {
+            font-weight: 400;
+            font-size: 14px;
+            color: #777;
+            margin-left: 6px;
+        }
+
+        .product-card .price-per-day {
+            font-size: 14px;
+            color: #a67c52;
+            font-weight: 450;
+            margin-bottom: 12px;
+        }
+
+        .btn-outline {
+            border: 1px solid #1e1e1e;
+            background: transparent;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 450;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .btn-outline:hover {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        /* Color picker */
+        .color-options {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0 14px;
+            justify-content: center;
+        }
+
+        .color-option {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.15);
+        }
+
+        .color-option.active {
+            border-color: #1e1e1e;
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1e1e1e;
+        }
+
+        /* Special blocks */
+        .special-block {
+            background: linear-gradient(135deg, #f3efe9, #e8e0d8);
+            border-radius: 40px;
+            padding: 48px 32px;
+            margin: 40px 0 72px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .special-block-content {
+            flex: 1 1 300px;
+        }
+
+        .special-block-content h3 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .special-block-content p {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .special-block-icon {
+            font-size: 64px;
+            flex: 0 0 120px;
+            text-align: center;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #f3efe9;
+            border-radius: 40px;
+            padding: 48px 28px;
+            margin: 40px 0 72px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-item {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 28px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .testimonial-item p {
+            font-size: 16px;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .testimonial-item .author {
+            font-weight: 500;
+            color: #a67c52;
+        }
+
+        /* Form */
+        .form-section {
+            background: #fff;
+            border-radius: 40px;
+            padding: 48px 32px;
+            margin: 40px 0 72px;
+            border: 1px solid #f0edea;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .form-grid .form-text h3 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .form-grid .form-text p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid #e3ddd6;
+            font-size: 16px;
+            background: #faf8f6;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #a67c52;
+            box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 60px;
+            border: none;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #a67c52;
+            transform: scale(1.01);
+        }
+
+        /* Chat */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e1e1e;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 60px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1000;
+            border: none;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .chat-widget:hover {
+            transform: scale(1.05);
+            background: #a67c52;
+        }
+
+        .chat-widget span {
+            font-size: 24px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #e3ddd6;
+            padding: 40px 0 24px;
+            margin-top: 16px;
+            color: #3d3d3d;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-grid h5 {
+            font-weight: 500;
+            font-size: 16px;
+            margin-bottom: 14px;
+            color: #1e1e1e;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+
+        .footer-grid ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-grid ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .footer-grid ul li a:hover {
+            color: #a67c52;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            border-top: 1px solid #e3ddd6;
+            padding-top: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 820px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 40px;
+            }
+            .hero-image {
+                height: 240px;
+            }
+            .special-block {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .testimonials {
+                padding: 28px 16px;
+            }
+            .special-block {
+                padding: 32px 16px;
+            }
+            .form-section {
+                padding: 32px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo">Mebel<span>ium</span></div>
+        <nav>
+            <a href="#">Каталог</a>
+            <a href="#">Гостиная</a>
+            <a href="#">Спальня</a>
+            <a href="#">О нас</a>
+            <a href="#">Контакты</a>
+        </nav>
+        <div class="header-actions">
+            <button aria-label="Поиск">🔍</button>
+            <button aria-label="Корзина">🛒</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Мебель, <span>в которой</span> живёт уют</h1>
+                <p>Современные коллекции для вашего дома. Натуральные материалы, продуманный дизайн и безупречное качество.</p>
+                <a href="#" class="btn-primary">Смотреть каталог</a>
+                <a href="tel:+74951234567" class="btn-call">📞 Позвонить</a>
+            </div>
+            <div class="hero-image"></div>
+        </section>
+
+        <!-- Categories -->
+        <h2 class="section-title">Коллекции</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="icon">🛋️</div>
+                <h3>Гостиная</h3>
+            </div>
+            <div class="category-card">
+                <div class="icon">🛏️</div>
+                <h3>Спальня</h3>
+            </div>
+            <div class="category-card">
+                <div class="icon">🍽️</div>
+                <h3>Столовая</h3>
+            </div>
+            <div class="category-card">
+                <div class="icon">📚</div>
+                <h3>Кабинет</h3>
+            </div>
+            <div class="category-card">
+                <div class="icon">🧺</div>
+                <h3>Прихожая</h3>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <h2 class="section-title">Новинки</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22><rect width=%22300%22 height=%22200%22 fill=%22%23eae5df%22/><rect x=%2260%22 y=%2250%22 width=%2280%22 height=%22100%22 rx=%228%22 fill=%22%23a67c52%22/><rect x=%22160%22 y=%2230%22 width=%2270%22 height=%22120%22 rx=%228%22 fill=%22%2399897a%22/><circle cx=%22100%22 cy=%22170%22 r=%2218%22 fill=%22%23b7a48b%22/><circle cx=%22190%22 cy=%22165%22 r=%2220%22 fill=%22%23a67c52%22/></svg>');"></div>
+                <h4>Диван «Комфорт»</h4>
+                <div class="price">89 900 ₽ <small>ткань</small></div>
+                <div class="price-per-day">💡 49 ₽/день — дешевле кофе</div>
+                <div class="color-options">
+                    <span class="color-option active" style="background:#8B7D6B;" data-color="#8B7D6B"></span>
+                    <span class="color-option" style="background:#C4A882;" data-color="#C4A882"></span>
+                    <span class="color-option" style="background:#2C3E50;" data-color="#2C3E50"></span>
+                </div>
+                <button class="btn-outline">В корзину</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22><rect width=%22300%22 height=%22200%22 fill=%22%23eae5df%22/><rect x=%2270%22 y=%2260%22 width=%22160%22 height=%2290%22 rx=%2212%22 fill=%22%2399897a%22/><rect x=%22100%22 y=%22130%22 width=%22100%22 height=%2230%22 rx=%226%22 fill=%22%23a67c52%22/><circle cx=%2290%22 cy=%22170%22 r=%2216%22 fill=%22%23b7a48b%22/><circle cx=%22210%22 cy=%22170%22 r=%2216%22 fill=%22%23b7a48b%22/></svg>');"></div>
+                <h4>Кровать «Норд»</h4>
+                <div class="price">124 500 ₽ <small>массив</small></div>
+                <div class="price-per-day">💡 68 ₽/день — инвестиция в сон</div>
+                <div class="color-options">
+                    <span class="color-option active" style="background:#8B7D6B;" data-color="#8B7D6B"></span>
+                    <span class="color-option" style="background:#D4C5A9;" data-color="#D4C5A9"></span>
+                    <span class="color-option" style="background:#3E2723;" data-color="#3E2723"></span>
+                </div>
+                <button class="btn-outline">В корзину</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22><rect width=%22300%22 height=%22200%22 fill=%22%23eae5df%22/><rect x=%2250%22 y=%2270%22 width=%2280%22 height=%2280%22 rx=%228%22 fill=%22%23a67c52%22/><rect x=%22150%22 y=%2250%22 width=%2290%22 height=%22100%22 rx=%228%22 fill=%22%2399897a%22/><circle cx=%22120%22 cy=%22170%22 r=%2220%22 fill=%22%23b7a48b%22/></svg>');"></div>
+                <h4>Стол «Лофт»</h4>
+                <div class="price">47 200 ₽ <small>дерево</small></div>
+                <div class="price-per-day">💡 26 ₽/день — рабочее место</div>
+                <div class="color-options">
+                    <span class="color-option active" style="background:#8B7D6B;" data-color="#8B7D6B"></span>
+                    <span class="color-option" style="background:#A67C52;" data-color="#A67C52"></span>
+                    <span class="color-option" style="background:#2F2F2F;" data-color="#2F2F2F"></span>
+                </div>
+                <button class="btn-outline">В корзину</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22><rect width=%22300%22 height=%22200%22 fill=%22%23eae5df%22/><rect x=%2260%22 y=%2250%22 width=%22180%22 height=%2290%22 rx=%2212%22 fill=%22%23b7a48b%22/><rect x=%22110%22 y=%22120%22 width=%2280%22 height=%2230%22 rx=%226%22 fill=%22%23a67c52%22/></svg>');"></div>
+                <h4>Шкаф «Эстет»</h4>
+                <div class="price">112 000 ₽ <small>зеркало</small></div>
+                <div class="price-per-day">💡 61 ₽/день — порядок в гардеробе</div>
+                <div class="color-options">
+                    <span class="color-option active" style="background:#8B7D6B;" data-color="#8B7D6B"></span>
+                    <span class="color-option" style="background:#D4C5A9;" data-color="#D4C5A9"></span>
+                    <span class="color-option" style="background:#1A1A1A;" data-color="#1A1A1A"></span>
+                </div>
+                <button class="btn-outline">В корзину</button>
+            </div>
+        </div>
+
+        <!-- Special Block: Free removal -->
+        <div class="special-block">
+            <div class="special-block-content">
+                <h3>🚛 Вывезем старую мебель бесплатно</h3>
+                <p>При заказе от 100 000 ₽ мы заберём вашу старую мебель и утилизируем её экологично. Никаких проблем с вывозом — мы всё сделаем за вас.</p>
+                <a href="#" class="btn-primary" style="background:#a67c52; border-color:#a67c52;">Заказать с вывозом</a>
+            </div>
+            <div class="special-block-icon">📦</div>
+        </div>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <h2 style="text-align: center; font-weight: 450; margin-bottom: 32px;">Отзывы клиентов</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-item">
+                    <p>“Заказали диван и кресло — приехали раньше срока. Качество выше ожиданий, очень довольны.”</p>
+                    <div class="author">— Анастасия П.</div>
+                </div>
+                <div class="testimonial-item">
+                    <p>“Шкаф-купе в спальню вписался идеально. Собрали быстро, без лишних вопросов.”</p>
+                    <div class="author">— Дмитрий К.</div>
+                </div>
+                <div class="testimonial-item">
+                    <p>“Уютная и стильная мебель, приятные цены. Теперь вся квартира от Mebelium.”</p>
+                    <div class="author">— Ольга М.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form -->
+        <section class="form-section">
+            <div class="form-grid">
+                <div class="form-text">
+                    <h3>Оставьте заявку</h3>
+                    <p>Мы перезвоним в течение 15 минут, поможем подобрать размер и цвет, а также рассчитаем доставку и сборку.</p>
+                    <div style="margin-top:20px; display:flex; gap:20px; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:8px;">✅ Бесплатная консультация</div>
+                        <div style="display:flex; align-items:center; gap:8px;">✅ Индивидуальный расчёт</div>
+                    </div>
+                </div>
+                <form class="form-group" id="callback-form">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                    <input type="text" placeholder="Какой товар вас интересует?" required>
+                    <textarea placeholder="Комментарий (размеры, цвет, пожелания)"></textarea>
+                    <button type="submit" class="btn-submit">📩 Отправить заявку</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Chat widget -->
+<button class="chat-widget" onclick="alert('Здравствуйте! Чем я могу вам помочь?')">
+    <span>💬</span> Консультант онлайн
+</button>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h5>Mebelium</h5>
+                <ul>
+                    <li><a href="#">О бренде</a></li>
+                    <li><a href="#">Доставка и сборка</a></li>
+                    <li><a href="#">Гарантия</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Каталог</h5>
+                <ul>
+                    <li><a href="#">Гостиная</a></li>
+                    <li><a href="#">Спальня</a></li>
+                    <li><a href="#">Столовая</a></li>
+                    <li><a href="#">Кабинет</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Контакты</h5>
+                <ul>
+                    <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                    <li><a href="mailto:info@mebelium.ru">info@mebelium.ru</a></li>
+                    <li><a href="#">Москва, ул. Мебельная, 12</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Социальные сети</h5>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Telegram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Mebelium. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Color picker
+    document.querySelectorAll('.color-options').forEach(group => {
+        group.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                group.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    });
+
+    // Form submission
+    document.getElementById('callback-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('✅ Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');
+        this.reset();
+    });
+
+    // Call button
+    document.querySelector('.btn-call').addEventListener('click', function(e) {
+        // Просто ссылка на номер
+    });
+
+    // Chat widget
+    document.querySelector('.chat-widget').addEventListener('click', function() {
+        alert('Здравствуйте! Чем я могу вам помочь?');
+    });
+</script>
+
+</body>
+</html>
